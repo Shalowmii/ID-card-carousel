@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+   <title>Student ID Carousel</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background-color: #1a1a2e;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.carousel-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-button {
+  font-size: 30px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.card {
+  background-color: white;
+  color: black;
+  width: 250px;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  position: relative;
+}
+
+.card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin: 5px 0;
+}
+
+.card p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="carousel-container">
+    <button class="nav-button" id="prevBtn">&#10094;</button>
+
+    <div class="card" id="studentCard"></div>
+
+    <button class="nav-button" id="nextBtn">&#10095;</button>
+  </div>
+
+   <script>
+ let students = [
+  {
+    name: "Mr Shalom",
+    dept: "Python",
+    id: "24019",
+    img: "anime1.png"
+  },
+  {
+    name: "Mr Stan",
+    dept: "Web Dev",
+    id: "24020",
+    img: "anime2.png"
+  },
+  {
+    name: "Mr Ojett",
+    dept: "UI/UX",
+    id: "24021",
+    img: "anime3.png"
+  }
+];
+
+let currentIndex = 0;
+
+let card = document.getElementById('studentCard');
+let prevBtn = document.getElementById('prevBtn');
+let nextBtn = document.getElementById('nextBtn');
+
+function showStudent(index) {
+  let student = students[index];
+  card.innerHTML = `
+    <img src="${student.img}" alt="Student Photo">
+    <h3>${student.name}</h3>
+    <p><strong>Department:</strong> ${student.dept}</p>
+    <p><strong>Student ID:</strong> ${student.id}</p>
+  `;
+ }
+
+showStudent(currentIndex);
+
+prevBtn.addEventListener('click', () => {
+  currentIndex = (currentIndex - 1 + students.length) % students.length;
+  showStudent(currentIndex);
+});
+
+nextBtn.addEventListener('click', () => {
+  currentIndex = (currentIndex + 1) % students.length;
+  showStudent(currentIndex);
+});
+
+   </script>
+</body>
+</html>
